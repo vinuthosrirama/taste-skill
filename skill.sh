@@ -19,7 +19,17 @@ declare -A SKILLS=(
 
 if [[ $# -eq 0 ]]; then
   echo "Usage: source ./skill.sh <skill-name>"
-  echo "Available skills: ${!SKILLS[@]}"
-else
-  echo "${SKILLS[$1]}"
+  echo "Available skills:"
+  for key in "${!SKILLS[@]}"; do
+    echo "  $key -> ${SKILLS[$key]}"
+  done | sort
+  exit 0
 fi
+
+if [[ -z "${SKILLS[$1]}" ]]; then
+  echo "Error: unknown skill '$1'" >&2
+  echo "Available skills: $(echo "${!SKILLS[@]}" | tr ' ' '\n' | sort | tr '\n' ' ')" >&2
+  exit 1
+fi
+
+echo "${SKILLS[$1]}"
